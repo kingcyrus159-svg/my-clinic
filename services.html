@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Our comprehensive medical services including cardiology, pediatrics, dentistry, and more.">
+  <title>Services | Health Clinic</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="loader" id="loader"><div class="loader-spinner"></div></div>
+  <div class="scroll-progress" id="scrollProgress"></div>
+
+  <nav class="navbar" id="navbar">
+    <div class="nav-container">
+      <a href="index.html" class="nav-logo">
+        <div class="logo-icon">⚕</div>
+        <span>HealthClinic</span>
+      </a>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="services.html" class="active">Services</a></li>
+        <li><a href="doctors.html">Doctors</a></li>
+        <li><a href="appointments.html">Appointments</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+      <div class="nav-cta">
+        <a href="appointments.html" class="btn btn-primary">Book Appointment</a>
+        <button class="nav-toggle" id="navToggle" aria-label="Menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Page Hero -->
+  <section class="page-hero">
+    <div class="container">
+      <h1>Our <span class="highlight">Medical Services</span></h1>
+      <p>Comprehensive healthcare solutions delivered by specialists using the latest medical technology.</p>
+    </div>
+  </section>
+
+  <!-- Services Grid -->
+  <section class="section">
+    <div class="container">
+      <div class="services-full-grid">
+        <div class="service-full-card">
+          <div class="card-image">
+            <img src="https://images.unsplash.com/photo-1576091160550-2173dba999ef?w=500&h=300&fit=crop" alt="General Medicine">
+          </div>
+          <div class="card-body">
+            <h3>General Medicine</h3>
+            <p>Comprehensive primary care for all ages, including preventive care, chronic disease management, and health screenings.</p>
+            <ul class="service-benefits">
+              <li>Annual physical exams</li>
+              <li>Chronic disease management</li>
+              <li>Preventive screenings</li>
+            </ul>
+            <a href="appointments.html" class="btn btn-outline" style="width:100%;">Book Consultation</a>
+          </div>
+        </div>
+
+        <div class="service-full-card">
+          <div class="card-image">
+            <img src="https://images.unsplash.com/photo-1584515933487-779824d29309?w=500&h=300&fit=crop" alt="Pediatrics">
+          </div>
+          <div class="card-body">
+            <h3>Pediatrics</h3>
+            <p>Specialized healthcare for children from birth through adolescence in a warm, child-friendly environment.</p>
+            <ul class="service-benefits">
+              <li>Well-child visits</li>
+              <li>Vaccinations</li>
+              <li>Developmental screenings</li>
+            </ul>
+            <a href="appointments.html" class="btn btn-outline" style="width:100%;">Book Consultation</a>
+          </div>
+        </div>
+
+        <div class="service-full-card">
+          <div class="card-image">
+            <img src="https://images.unsplash.com/photo-1559757175-5700dde675bc?w=500&h=300&fit=crop" alt="Cardiology">
+          </div>
+          <div class="card-body">
+            <h3>Cardiology</h3>
+            <p>Advanced heart care including diagnostics, interventional procedures, and cardiac rehabilitation.</p>
+            <ul class="service-benefits">
+              <li>ECG & Echocardiography</li>
+              <li>Stress testing</li>
+              <li>Heart failure management</li>
+            </ul>
+            <a href="appointments.html" class="btn btn-outline" style="width:100%;">Book Consultation</a>
+          </div>
+        </div>
+
+        <div class="service-full-card">
+          <div class="card-image">
+            <img src="https://images.unsplash.com/photo-1606811841689-23dfddce3e95?w=500&h=300&fit=crop" alt="Dentistry">
+          </div>
+          <div class="card-body">
+            <h3>Dentistry</h3>
+            <p>Complete dental care from routine cleanings to advanced cosmetic and restorative procedures.</p>
+            <ul class="service-benefits">
+              <li>Teeth whitening</li>
+              <li>Dental implants</li>
+              <li>Orthodontics</li>
+            </ul>
+            <a href="appointments.html" class="btn btn-outline" style="width:100%;">Book Consultation</a>
+          </div>
+        </div>
+
+        <div class="service-full-card">
+          <div class="card-image">
+            <img src="https://images.unsplash.com/photo-1579684385127-1ef15d508118?w=500&h=300&fit=crop" alt="Laboratory">
+          </div>
+          <div class="card-body">
+            <h3>Laboratory</h3>
+            <p>State-of-the-art diagnostic laboratory providing fast, accurate results with advanced testing technology.</p>
+            <ul class="service-benefits">
+              <li>Blood tests</li>
+              <li>Pathology services</li>
+              <li>Genetic testing</li>
+            </ul>
+            <a href="appointments.html" class="btn btn-outline" style="width:100%;">Book Consultation</a>
+          </div>
+        </div>
+
+        <div class="service-full-card">
+          <div class="card-image">
+            <img src="https://images.unsplash.com/photo-1530026405186-ed1f139313f8?w=500&h=300&fit=crop" alt="Emergency">
+          </div>
+          <div class="card-body">
+            <h3>Emergency Care</h3>
+            <p>24/7 emergency services with rapid response teams and critical care specialists ready to help.</p>
+            <ul class="service-benefits">
+              <li>Trauma care</li>
+              <li>Acute illness treatment</li>
+              <li>Critical care</li>
+            </ul>
+            <a href="appointments.html" class="btn btn-outline" style="width:100%;">Book Consultation</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Pricing Section -->
+  <section class="section" style="background: var(--bg-card); border-top: 1px solid var(--border-color); border-bottom: 1px solid var(--border-color);">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-label">Pricing</div>
+        <h2 class="section-title">Transparent <span class="highlight">Pricing Plans</span></h2>
+        <p class="section-subtitle">Choose the plan that best fits your healthcare needs.</p>
+      </div>
+      <div class="pricing-grid">
+        <div class="pricing-card">
+          <h3>Starter</h3>
+          <p style="color: var(--text-muted); font-size: 0.9rem;">Basic consultation</p>
+          <div class="price">$50<span>/visit</span></div>
+          <ul class="pricing-features">
+            <li>General consultation</li>
+            <li>Basic health screening</li>
+            <li>Prescription services</li>
+            <li>Follow-up call</li>
+          </ul>
+          <a href="appointments.html" class="btn btn-secondary" style="width:100%;">Get Started</a>
+        </div>
+        <div class="pricing-card featured">
+          <h3>Standard</h3>
+          <p style="color: var(--text-muted); font-size: 0.9rem;">Most popular choice</p>
+          <div class="price">$120<span>/visit</span></div>
+          <ul class="pricing-features">
+            <li>Specialist consultation</li>
+            <li>Comprehensive screening</li>
+            <li>Lab tests included</li>
+            <li>Priority scheduling</li>
+            <li>30-day follow-ups</li>
+          </ul>
+          <a href="appointments.html" class="btn btn-primary" style="width:100%;">Get Started</a>
+        </div>
+        <div class="pricing-card">
+          <h3>Premium</h3>
+          <p style="color: var(--text-muted); font-size: 0.9rem;">Complete care package</p>
+          <div class="price">$250<span>/visit</span></div>
+          <ul class="pricing-features">
+            <li>Multi-specialist access</li>
+            <li>Full body screening</li>
+            <li>All lab tests included</li>
+            <li>Same-day appointments</li>
+            <li>90-day follow-ups</li>
+            <li>Home visit option</li>
+          </ul>
+          <a href="appointments.html" class="btn btn-secondary" style="width:100%;">Get Started</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ Section -->
+  <section class="section">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-label">FAQ</div>
+        <h2 class="section-title">Frequently Asked <span class="highlight">Questions</span></h2>
+      </div>
+      <div class="faq-list">
+        <div class="faq-item">
+          <div class="faq-question">
+            <span>Do you accept insurance?</span>
+            <span class="faq-icon">+</span>
+          </div>
+          <div class="faq-answer">
+            <p>Yes, we accept most major insurance providers including Blue Cross, Aetna, Cigna, and United Healthcare. Please contact us to verify your specific plan.</p>
+          </div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-question">
+            <span>How do I book an appointment?</span>
+            <span class="faq-icon">+</span>
+          </div>
+          <div class="faq-answer">
+            <p>You can book an appointment online through our website, call our office directly, or use our mobile app. We also accept walk-ins for urgent matters.</p>
+          </div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-question">
+            <span>What are your operating hours?</span>
+            <span class="faq-icon">+</span>
+          </div>
+          <div class="faq-answer">
+            <p>We are open Monday through Friday from 8AM to 8PM, Saturday 9AM to 5PM, and Sunday 10AM to 2PM. Our emergency department is open 24/7.</p>
+          </div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-question">
+            <span>Do you offer telemedicine consultations?</span>
+            <span class="faq-icon">+</span>
+          </div>
+          <div class="faq-answer">
+            <p>Yes! We offer virtual consultations for follow-up visits, minor illnesses, and mental health services. Book a telemedicine appointment through our website.</p>
+          </div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-question">
+            <span>What should I bring to my first appointment?</span>
+            <span class="faq-icon">+</span>
+          </div>
+          <div class="faq-answer">
+            <p>Please bring your insurance card, photo ID, list of current medications, and any relevant medical records or test results from other providers.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="index.html" class="nav-logo">
+            <div class="logo-icon">⚕</div>
+            <span>HealthClinic</span>
+          </a>
+          <p>Providing world-class healthcare with compassion and cutting-edge technology since 2011.</p>
+          <div class="footer-social">
+            <a href="#">📘</a>
+            <a href="#">📸</a>
+            <a href="#">💼</a>
+            <a href="#">🐦</a>
+          </div>
+        </div>
+        <div>
+          <h4>Quick Links</h4>
+          <ul class="footer-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="services.html">Services</a></li>
+            <li><a href="doctors.html">Doctors</a></li>
+            <li><a href="appointments.html">Appointments</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Opening Hours</h4>
+          <ul class="footer-links">
+            <li>Mon - Fri: 8AM - 8PM</li>
+            <li>Saturday: 9AM - 5PM</li>
+            <li>Sunday: 10AM - 2PM</li>
+            <li>Emergency: 24/7</li>
+          </ul>
+        </div>
+        <div class="footer-newsletter">
+          <h4>Newsletter</h4>
+          <p>Subscribe for health tips and clinic updates.</p>
+          <form class="newsletter-form" onsubmit="event.preventDefault(); alert('Subscribed!');">
+            <input type="email" placeholder="Your email" required>
+            <button type="submit">→</button>
+          </form>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2026 HealthClinic. All rights reserved.</p>
+        <div class="footer-bottom-links">
+          <a href="#">Privacy Policy</a>
+          <a href="#">Terms of Service</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <a href="https://wa.me/15559110000" class="whatsapp-float">💬</a>
+  <button class="back-to-top" id="backToTop">↑</button>
+
+  <script>
+    window.addEventListener('load', () => document.getElementById('loader').classList.add('hidden'));
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+      navbar.classList.toggle('scrolled', window.scrollY > 50);
+      const sp = document.getElementById('scrollProgress');
+      sp.style.width = (window.scrollY / (document.documentElement.scrollHeight - window.innerHeight) * 100) + '%';
+      document.getElementById('backToTop').classList.toggle('visible', window.scrollY > 500);
+    });
+    document.getElementById('backToTop').addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+    document.getElementById('navToggle').addEventListener('click', () => document.getElementById('navLinks').classList.toggle('active'));
+
+    // FAQ Accordion
+    document.querySelectorAll('.faq-question').forEach(q => {
+      q.addEventListener('click', () => {
+        const item = q.parentElement;
+        const isActive = item.classList.contains('active');
+        document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('active'));
+        if (!isActive) item.classList.add('active');
+      });
+    });
+  </script>
+</body>
+</html>

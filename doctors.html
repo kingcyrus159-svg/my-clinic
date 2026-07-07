@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Meet our team of experienced and board-certified medical specialists.">
+  <title>Doctors | Health Clinic</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="loader" id="loader"><div class="loader-spinner"></div></div>
+  <div class="scroll-progress" id="scrollProgress"></div>
+
+  <nav class="navbar" id="navbar">
+    <div class="nav-container">
+      <a href="index.html" class="nav-logo">
+        <div class="logo-icon"></div>
+        <span>HealthClinic</span>
+      </a>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="services.html">Services</a></li>
+        <li><a href="doctors.html" class="active">Doctors</a></li>
+        <li><a href="appointments.html">Appointments</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+      <div class="nav-cta">
+        <a href="appointments.html" class="btn btn-primary">Book Appointment</a>
+        <button class="nav-toggle" id="navToggle" aria-label="Menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <section class="page-hero">
+    <div class="container">
+      <h1>Meet Our <span class="highlight">Specialists</span></h1>
+      <p>Our team of board-certified physicians brings decades of combined experience to provide you with the best care.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="doctors-grid">
+        <div class="doctor-card">
+          <div class="doctor-image">
+            <img src="https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?w=400&h=450&fit=crop" alt="Dr. Michael Chen">
+          </div>
+          <div class="doctor-info">
+            <h3>Dr. Michael Chen</h3>
+            <div class="doctor-specialty">Cardiologist</div>
+            <div class="doctor-meta">
+              <span><span class="meta-icon">📅</span> 15 years experience</span>
+              <span><span class="meta-icon">🎓</span> Harvard Medical School</span>
+              <span><span class="meta-icon">🌐</span> English, Mandarin</span>
+            </div>
+            <div class="doctor-rating">
+              <span class="stars">★★★★★</span>
+              <span class="rating-text">4.9 (127 reviews)</span>
+            </div>
+            <a href="appointments.html" class="btn btn-primary" style="width:100%;">Book Appointment</a>
+          </div>
+        </div>
+
+        <div class="doctor-card">
+          <div class="doctor-image">
+            <img src="https://images.unsplash.com/photo-1594824476967-48c8b964ac31?w=400&h=450&fit=crop" alt="Dr. Sarah Johnson">
+          </div>
+          <div class="doctor-info">
+            <h3>Dr. Sarah Johnson</h3>
+            <div class="doctor-specialty">Pediatrician</div>
+            <div class="doctor-meta">
+              <span><span class="meta-icon">📅</span> 12 years experience</span>
+              <span><span class="meta-icon">🎓</span> Johns Hopkins University</span>
+              <span><span class="meta-icon">🌐</span> English, Spanish</span>
+            </div>
+            <div class="doctor-rating">
+              <span class="stars">★★★★★</span>
+              <span class="rating-text">4.8 (98 reviews)</span>
+            </div>
+            <a href="appointments.html" class="btn btn-primary" style="width:100%;">Book Appointment</a>
+          </div>
+        </div>
+
+        <div class="doctor-card">
+          <div class="doctor-image">
+            <img src="https://images.unsplash.com/photo-1622253692010-333f2da6031d?w=400&h=450&fit=crop" alt="Dr. James Wilson">
+          </div>
+          <div class="doctor-info">
+            <h3>Dr. James Wilson</h3>
+            <div class="doctor-specialty">Neurologist</div>
+            <div class="doctor-meta">
+              <span><span class="meta-icon">📅</span> 18 years experience</span>
+              <span><span class="meta-icon">🎓</span> Stanford University</span>
+              <span><span class="meta-icon">🌐</span> English, French</span>
+            </div>
+            <div class="doctor-rating">
+              <span class="stars">★★★★★</span>
+              <span class="rating-text">4.9 (156 reviews)</span>
+            </div>
+            <a href="appointments.html" class="btn btn-primary" style="width:100%;">Book Appointment</a>
+          </div>
+        </div>
+
+        <div class="doctor-card">
+          <div class="doctor-image">
+            <img src="https://images.unsplash.com/photo-1559839734-2b71ea197ec2?w=400&h=450&fit=crop" alt="Dr. Emily Park">
+          </div>
+          <div class="doctor-info">
+            <h3>Dr. Emily Park</h3>
+            <div class="doctor-specialty">Dermatologist</div>
+            <div class="doctor-meta">
+              <span><span class="meta-icon">📅</span> 10 years experience</span>
+              <span><span class="meta-icon">🎓</span> Columbia University</span>
+              <span><span class="meta-icon">🌐</span> English, Korean</span>
+            </div>
+            <div class="doctor-rating">
+              <span class="stars">★★★★★</span>
+              <span class="rating-text">4.7 (84 reviews)</span>
+            </div>
+            <a href="appointments.html" class="btn btn-primary" style="width:100%;">Book Appointment</a>
+          </div>
+        </div>
+
+        <div class="doctor-card">
+          <div class="doctor-image">
+            <img src="https://images.unsplash.com/photo-1537368910025-700350fe46c7?w=400&h=450&fit=crop" alt="Dr. Robert Martinez">
+          </div>
+          <div class="doctor-info">
+            <h3>Dr. Robert Martinez</h3>
+            <div class="doctor-specialty">Orthopedic Surgeon</div>
+            <div class="doctor-meta">
+              <span><span class="meta-icon">📅</span> 20 years experience</span>
+              <span><span class="meta-icon">🎓</span> Yale School of Medicine</span>
+              <span><span class="meta-icon">🌐</span> English, Spanish</span>
+            </div>
+            <div class="doctor-rating">
+              <span class="stars">★★★★★</span>
+              <span class="rating-text">4.9 (203 reviews)</span>
+            </div>
+            <a href="appointments.html" class="btn btn-primary" style="width:100%;">Book Appointment</a>
+          </div>
+        </div>
+
+        <div class="doctor-card">
+          <div class="doctor-image">
+            <img src="https://images.unsplash.com/photo-1527613426441-4da17471b66d?w=400&h=450&fit=crop" alt="Dr. Lisa Thompson">
+          </div>
+          <div class="doctor-info">
+            <h3>Dr. Lisa Thompson</h3>
+            <div class="doctor-specialty">General Practitioner</div>
+            <div class="doctor-meta">
+              <span><span class="meta-icon">📅</span> 14 years experience</span>
+              <span><span class="meta-icon">🎓</span> University of Michigan</span>
+              <span><span class="meta-icon">🌐</span> English</span>
+            </div>
+            <div class="doctor-rating">
+              <span class="stars">★★★★★</span>
+              <span class="rating-text">4.8 (112 reviews)</span>
+            </div>
+            <a href="appointments.html" class="btn btn-primary" style="width:100%;">Book Appointment</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Achievements -->
+  <section class="section" style="background: var(--bg-card); border-top: 1px solid var(--border-color); border-bottom: 1px solid var(--border-color);">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-label">Achievements</div>
+        <h2 class="section-title">Our <span class="highlight">Milestones</span></h2>
+      </div>
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-number">50+</div>
+          <div class="stat-label">Medical Awards</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-number">100%</div>
+          <div class="stat-label">Board Certified</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-number">25+</div>
+          <div class="stat-label">Specializations</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-number">15+</div>
+          <div class="stat-label">Years of Excellence</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="index.html" class="nav-logo">
+            <div class="logo-icon">⚕</div>
+            <span>HealthClinic</span>
+          </a>
+          <p>Providing world-class healthcare with compassion and cutting-edge technology since 2011.</p>
+          <div class="footer-social">
+            <a href="#"></a>
+            <a href="#"></a>
+            <a href="#">💼</a>
+            <a href="#">🐦</a>
+          </div>
+        </div>
+        <div>
+          <h4>Quick Links</h4>
+          <ul class="footer-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="services.html">Services</a></li>
+            <li><a href="doctors.html">Doctors</a></li>
+            <li><a href="appointments.html">Appointments</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Opening Hours</h4>
+          <ul class="footer-links">
+            <li>Mon - Fri: 8AM - 8PM</li>
+            <li>Saturday: 9AM - 5PM</li>
+            <li>Sunday: 10AM - 2PM</li>
+            <li>Emergency: 24/7</li>
+          </ul>
+        </div>
+        <div class="footer-newsletter">
+          <h4>Newsletter</h4>
+          <p>Subscribe for health tips and clinic updates.</p>
+          <form class="newsletter-form" onsubmit="event.preventDefault(); alert('Subscribed!');">
+            <input type="email" placeholder="Your email" required>
+            <button type="submit">→</button>
+          </form>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2026 HealthClinic. All rights reserved.</p>
+        <div class="footer-bottom-links">
+          <a href="#">Privacy Policy</a>
+          <a href="#">Terms of Service</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <a href="https://wa.me/15559110000" class="whatsapp-float"></a>
+  <button class="back-to-top" id="backToTop">↑</button>
+
+  <script>
+    window.addEventListener('load', () => document.getElementById('loader').classList.add('hidden'));
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+      navbar.classList.toggle('scrolled', window.scrollY > 50);
+      const sp = document.getElementById('scrollProgress');
+      sp.style.width = (window.scrollY / (document.documentElement.scrollHeight - window.innerHeight) * 100) + '%';
+      document.getElementById('backToTop').classList.toggle('visible', window.scrollY > 500);
+    });
+    document.getElementById('backToTop').addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+    document.getElementById('navToggle').addEventListener('click', () => document.getElementById('navLinks').classList.toggle('active'));
+  </script>
+</body>
+</html>

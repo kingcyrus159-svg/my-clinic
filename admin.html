@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Dashboard | Health Clinic</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    /* Admin Specific Overrides */
+    .navbar { display: none !important; }
+    body { background: var(--bg-dark); }
+    
+    .admin-layout { display: flex; min-height: 100vh; }
+    
+    .admin-sidebar {
+      width: 260px; background: var(--bg-card); border-right: 1px solid var(--border-color);
+      padding: 24px 0; position: fixed; top: 0; left: 0; bottom: 0; z-index: 100;
+    }
+    .admin-sidebar-header { padding: 0 24px 24px; border-bottom: 1px solid var(--border-color); margin-bottom: 24px; }
+    .admin-nav { padding: 0 12px; }
+    .admin-nav-label { padding: 0 12px; font-size: 0.7rem; font-weight: 600; color: var(--text-muted); text-transform: uppercase; letter-spacing: 1.5px; margin-bottom: 8px; }
+    .admin-nav-item {
+      display: flex; align-items: center; gap: 12px; padding: 12px 16px; border-radius: 10px;
+      color: var(--text-secondary); font-size: 0.95rem; font-weight: 500; cursor: pointer;
+      transition: var(--transition); margin-bottom: 4px; text-decoration: none;
+    }
+    .admin-nav-item:hover { background: rgba(255, 255, 255, 0.05); color: var(--text-primary); }
+    .admin-nav-item.active { background: rgba(15, 157, 138, 0.15); color: var(--primary); }
+    .admin-nav-item .badge { margin-left: auto; background: var(--primary); color: white; font-size: 0.7rem; padding: 2px 8px; border-radius: 10px; font-weight: 600; }
+
+    .admin-main { flex: 1; margin-left: 260px; min-height: 100vh; }
+    .admin-header {
+      background: var(--bg-card); border-bottom: 1px solid var(--border-color); padding: 16px 32px;
+      display: flex; align-items: center; justify-content: space-between; position: sticky; top: 0; z-index: 50;
+    }
+    .admin-header h2 { font-size: 1.3rem; }
+    
+    .admin-content { padding: 32px; }
+    
+    .admin-stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; margin-bottom: 32px; }
+    .admin-stat-card {
+      background: var(--bg-card); border: 1px solid var(--border-color); border-radius: var(--radius-lg);
+      padding: 24px; transition: var(--transition);
+    }
+    .admin-stat-card:hover { border-color: var(--border-glow); transform: translateY(-3px); }
+    .admin-stat-icon { width: 48px; height: 48px; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 1.5rem; margin-bottom: 16px; }
+    .admin-stat-icon.blue { background: rgba(47, 128, 237, 0.15); }
+    .admin-stat-icon.orange { background: rgba(251, 191, 36, 0.15); }
+    .admin-stat-icon.green { background: rgba(15, 157, 138, 0.15); }
+    .admin-stat-icon.red { background: rgba(239, 68, 68, 0.15); }
+    .admin-stat-value { font-family: 'Poppins', sans-serif; font-size: 2rem; font-weight: 800; margin-bottom: 4px; }
+    .admin-stat-label { color: var(--text-muted); font-size: 0.9rem; }
+
+    .admin-table-section { background: var(--bg-card); border: 1px solid var(--border-color); border-radius: var(--radius-lg); overflow: hidden; }
+    .admin-table-header { padding: 24px; border-bottom: 1px solid var(--border-color); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px; }
+    .admin-table-header h3 { font-size: 1.2rem; }
+    
+    .filter-btn {
+      padding: 8px 18px; background: var(--bg-dark); border: 1px solid var(--border-color); border-radius: 8px;
+      color: var(--text-secondary); font-size: 0.85rem; font-weight: 500; cursor: pointer; transition: var(--transition);
+    }
+    .filter-btn:hover { border-color: var(--primary); color: var(--primary); }
+    .filter-btn.active { background: var(--primary); border-color: var(--primary); color: white; }
+
+    .admin-table { width: 100%; border-collapse: collapse; }
+    .admin-table thead { background: var(--bg-dark); }
+    .admin-table th { padding: 16px 24px; text-align: left; font-size: 0.8rem; font-weight: 600; color: var(--text-muted); text-transform: uppercase; letter-spacing: 1px; border-bottom: 1px solid var(--border-color); }
+    .admin-table td { padding: 20px 24px; border-bottom: 1px solid var(--border-color); font-size: 0.95rem; color: var(--text-secondary); }
+    .admin-table tbody tr:hover { background: rgba(255, 255, 255, 0.02); }
+
+    .patient-info { display: flex; align-items: center; gap: 12px; }
+    .patient-avatar { width: 40px; height: 40px; border-radius: 50%; background: var(--gradient-primary); display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 0.85rem; flex-shrink: 0; color: white; }
+    .patient-name { font-weight: 600; color: var(--text-primary); font-size: 0.95rem; }
+    .patient-email { font-size: 0.8rem; color: var(--text-muted); }
+
+    .status-badge { display: inline-flex; align-items: center; gap: 6px; padding: 6px 14px; border-radius: 20px; font-size: 0.8rem; font-weight: 600; }
+    .status-badge.pending { background: rgba(251, 191, 36, 0.15); color: #fbbf24; }
+    .status-badge.confirmed { background: rgba(47, 128, 237, 0.15); color: #2F80ED; }
+    .status-badge.completed { background: rgba(15, 157, 138, 0.15); color: #0F9D8A; }
+    .status-badge.cancelled { background: rgba(239, 68, 68, 0.15); color: #ef4444; }
+
+    .action-btns { display: flex; gap: 8px; }
+    .action-btn {
+      width: 36px; height: 36px; border-radius: 8px; border: 1px solid var(--border-color); background: var(--bg-dark);
+      color: var(--text-secondary); cursor: pointer; display: flex; align-items: center; justify-content: center; font-size: 0.9rem; transition: var(--transition);
+    }
+    .action-btn:hover { border-color: var(--primary); color: var(--primary); transform: translateY(-2px); }
+    .action-btn.danger:hover { border-color: #ef4444; color: #ef4444; }
+    .action-btn.success:hover { border-color: #0F9D8A; color: #0F9D8A; }
+
+    .empty-state { text-align: center; padding: 60px 20px; }
+    .empty-state-icon { font-size: 4rem; margin-bottom: 16px; opacity: 0.5; }
+
+    /* Modal */
+    .admin-modal { position: fixed; inset: 0; background: rgba(0, 0, 0, 0.8); backdrop-filter: blur(10px); display: flex; align-items: center; justify-content: center; z-index: 9999; padding: 20px; opacity: 0; visibility: hidden; transition: var(--transition); }
+    .admin-modal.active { opacity: 1; visibility: visible; }
+    .admin-modal-content { background: var(--bg-card); border: 1px solid var(--border-color); border-radius: var(--radius-lg); max-width: 600px; width: 100%; max-height: 90vh; overflow-y: auto; }
+    .admin-modal-header { padding: 24px; border-bottom: 1px solid var(--border-color); display: flex; justify-content: space-between; align-items: center; }
+    .admin-modal-body { padding: 24px; }
+    .detail-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+    .detail-item { display: flex; flex-direction: column; gap: 6px; }
+    .detail-item.full { grid-column: 1 / -1; }
+    .detail-label { font-size: 0.8rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 1px; font-weight: 600; }
+    .detail-value { font-size: 1rem; color: var(--text-primary); font-weight: 500; }
+    .admin-modal-footer { padding: 24px; border-top: 1px solid var(--border-color); display: flex; gap: 12px; justify-content: flex-end; }
+    .modal-close { width: 36px; height: 36px; border-radius: 50%; border: 1px solid var(--border-color); background: var(--bg-dark); color: var(--text-secondary); cursor: pointer; display: flex; align-items: center; justify-content: center; font-size: 1.2rem; transition: var(--transition); }
+    .modal-close:hover { background: #ef4444; border-color: #ef4444; color: white; }
+
+    /* ============================================
+       LOGIN OVERLAY STYLES
+       ============================================ */
+    #loginOverlay {
+      position: fixed; inset: 0; background: var(--bg-dark); z-index: 99999;
+      display: flex; align-items: center; justify-content: center; padding: 20px;
+    }
+    .login-card {
+      background: var(--bg-card); border: 1px solid var(--border-color); border-radius: var(--radius-lg);
+      padding: 40px; max-width: 420px; width: 100%; text-align: center;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+    }
+    .login-icon {
+      width: 70px; height: 70px; background: var(--gradient-primary); border-radius: 50%;
+      display: flex; align-items: center; justify-content: center; font-size: 2rem;
+      margin: 0 auto 24px; color: white;
+    }
+    .login-card h2 { font-size: 1.5rem; margin-bottom: 8px; }
+    .login-card p { color: var(--text-muted); font-size: 0.9rem; margin-bottom: 24px; }
+    .login-input-group { text-align: left; margin-bottom: 16px; }
+    .login-input-group label { display: block; font-size: 0.85rem; font-weight: 600; color: var(--text-secondary); margin-bottom: 8px; }
+    .login-input {
+      width: 100%; padding: 14px 16px; background: var(--bg-dark); border: 1px solid var(--border-color);
+      border-radius: 10px; color: var(--text-primary); font-size: 1rem; outline: none; transition: var(--transition);
+    }
+    .login-input:focus { border-color: var(--primary); box-shadow: 0 0 0 3px rgba(15, 157, 138, 0.1); }
+    .login-error {
+      color: #ef4444; font-size: 0.85rem; margin-bottom: 16px; display: none;
+      background: rgba(239, 68, 68, 0.1); padding: 10px; border-radius: 8px; border: 1px solid rgba(239, 68, 68, 0.2);
+    }
+    .login-btn { width: 100%; padding: 14px; font-size: 1rem; }
+    
+    .logout-btn {
+      padding: 8px 16px; background: transparent; border: 1px solid #ef4444; color: #ef4444;
+      border-radius: 8px; font-size: 0.85rem; font-weight: 600; cursor: pointer; transition: var(--transition);
+    }
+    .logout-btn:hover { background: #ef4444; color: white; }
+
+    @media (max-width: 1024px) { .admin-stats { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 768px) { .admin-sidebar { transform: translateX(-100%); } .admin-main { margin-left: 0; } .admin-stats { grid-template-columns: 1fr; } .detail-grid { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+
+  <!-- ============================================
+       LOGIN OVERLAY (Password Protection)
+       ============================================ -->
+  <div id="loginOverlay">
+    <div class="login-card">
+      <div class="login-icon">🔒</div>
+      <h2>Admin Access Only</h2>
+      <p>Please enter your password to access the dashboard.</p>
+      
+      <form id="loginForm" onsubmit="handleLogin(event)">
+        <div class="login-input-group">
+          <label>Password</label>
+          <input type="password" id="adminPassword" class="login-input" placeholder="Enter admin password" required autocomplete="off">
+        </div>
+        
+        <div id="loginError" class="login-error">❌ Incorrect password. Please try again.</div>
+        
+        <button type="submit" class="btn btn-primary login-btn">Unlock Dashboard</button>
+      </form>
+      
+      <p style="margin-top: 24px; margin-bottom: 0; font-size: 0.8rem;">
+        <a href="index.html" style="color: var(--text-muted); text-decoration: underline;">← Back to Website</a>
+      </p>
+    </div>
+  </div>
+
+  <div class="loader" id="loader"><div class="loader-spinner"></div></div>
+
+  <div class="admin-layout">
+    <!-- Sidebar -->
+    <aside class="admin-sidebar">
+      <div class="admin-sidebar-header">
+        <a href="index.html" class="nav-logo">
+          <div class="logo-icon"></div>
+          <span>HealthClinic</span>
+        </a>
+        <p style="color: var(--text-muted); font-size: 0.8rem; margin-top: 8px;">Admin Panel v1.0</p>
+      </div>
+
+      <nav class="admin-nav">
+        <div class="admin-nav-label">Main</div>
+        <a href="admin.html" class="admin-nav-item active">
+          <span>📊</span> Dashboard
+        </a>
+        <a href="admin.html" class="admin-nav-item">
+          <span>📅</span> Appointments
+          <span class="badge" id="pendingBadge">0</span>
+        </a>
+
+        <div class="admin-nav-label" style="margin-top: 24px;">Management</div>
+        <a href="doctors.html" class="admin-nav-item"><span>👨‍⚕️</span> Doctors</a>
+        <a href="services.html" class="admin-nav-item"><span>🏥</span> Services</a>
+        <a href="contact.html" class="admin-nav-item"><span>📞</span> Contact</a>
+
+        <div class="admin-nav-label" style="margin-top: 24px;">System</div>
+        <a href="index.html" class="admin-nav-item"><span>🌐</span> View Website</a>
+      </nav>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="admin-main">
+      <!-- Header -->
+      <header class="admin-header">
+        <h2>Dashboard</h2>
+        <div style="display: flex; align-items: center; gap: 16px;">
+          <div style="padding: 6px 12px 6px 6px; background: var(--bg-dark); border: 1px solid var(--border-color); border-radius: 50px; display: flex; align-items: center; gap: 12px;">
+            <div style="width: 36px; height: 36px; border-radius: 50%; background: var(--gradient-primary); display: flex; align-items: center; justify-content: center; font-weight: 700; color: white;">A</div>
+            <div>
+              <div style="font-size: 0.85rem; font-weight: 600;">Admin</div>
+              <div style="font-size: 0.7rem; color: var(--text-muted);">Super Admin</div>
+            </div>
+          </div>
+          <!-- Logout Button -->
+          <button class="logout-btn" onclick="logout()">Logout</button>
+        </div>
+      </header>
+
+      <!-- Content -->
+      <div class="admin-content">
+        <!-- Stats -->
+        <div class="admin-stats">
+          <div class="admin-stat-card">
+            <div class="admin-stat-icon blue">📅</div>
+            <div class="admin-stat-value" id="statTotal">0</div>
+            <div class="admin-stat-label">Total Appointments</div>
+          </div>
+          <div class="admin-stat-card">
+            <div class="admin-stat-icon orange">⏳</div>
+            <div class="admin-stat-value" id="statPending">0</div>
+            <div class="admin-stat-label">Pending</div>
+          </div>
+          <div class="admin-stat-card">
+            <div class="admin-stat-icon green">✓</div>
+            <div class="admin-stat-value" id="statConfirmed">0</div>
+            <div class="admin-stat-label">Confirmed</div>
+          </div>
+          <div class="admin-stat-card">
+            <div class="admin-stat-icon red"></div>
+            <div class="admin-stat-value" id="statToday">0</div>
+            <div class="admin-stat-label">Today's Appointments</div>
+          </div>
+        </div>
+
+        <!-- Table -->
+        <div class="admin-table-section">
+          <div class="admin-table-header">
+            <h3>Recent Appointments</h3>
+            <div style="display: flex; gap: 12px; flex-wrap: wrap;">
+              <button class="filter-btn active" onclick="filterTable('all', this)">All</button>
+              <button class="filter-btn" onclick="filterTable('Pending', this)">Pending</button>
+              <button class="filter-btn" onclick="filterTable('Confirmed', this)">Confirmed</button>
+              <button class="filter-btn" onclick="filterTable('Completed', this)">Completed</button>
+              <button class="filter-btn" onclick="filterTable('Cancelled', this)">Cancelled</button>
+            </div>
+          </div>
+
+          <div style="overflow-x: auto;">
+            <table class="admin-table">
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>Patient</th>
+                  <th>Department</th>
+                  <th>Doctor</th>
+                  <th>Date & Time</th>
+                  <th>Status</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="tableBody">
+                <!-- Populated by JS -->
+              </tbody>
+            </table>
+          </div>
+
+          <div class="empty-state" id="emptyState" style="display: none;">
+            <div class="empty-state-icon"></div>
+            <h4>No Appointments Yet</h4>
+            <p style="color: var(--text-muted);">Appointments will appear here once patients start booking.</p>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- Detail Modal -->
+  <div class="admin-modal" id="detailModal">
+    <div class="admin-modal-content">
+      <div class="admin-modal-header">
+        <h3>Appointment Details</h3>
+        <button class="modal-close" onclick="closeModal()">✕</button>
+      </div>
+      <div class="admin-modal-body" id="modalBody"></div>
+      <div class="admin-modal-footer" id="modalFooter"></div>
+    </div>
+  </div>
+
+  <script>
+    // ============================================
+    // PASSWORD PROTECTION LOGIC
+    // ============================================
+    
+    // 🔑 CHANGE YOUR PASSWORD HERE!
+    const ADMIN_PASSWORD = "cyrusjesse"; 
+
+    function handleLogin(e) {
+      e.preventDefault();
+      const input = document.getElementById('adminPassword').value;
+      const errorBox = document.getElementById('loginError');
+      
+      if (input === ADMIN_PASSWORD) {
+        // Correct password: hide overlay and save session
+        document.getElementById('loginOverlay').style.display = 'none';
+        sessionStorage.setItem('clinicAdminAuth', 'true');
+        errorBox.style.display = 'none';
+      } else {
+        // Wrong password: show error
+        errorBox.style.display = 'block';
+        document.getElementById('adminPassword').value = '';
+        document.getElementById('adminPassword').focus();
+      }
+    }
+
+    function checkLoginStatus() {
+      // If already logged in this session, hide the login screen immediately
+      if (sessionStorage.getItem('clinicAdminAuth') === 'true') {
+        document.getElementById('loginOverlay').style.display = 'none';
+      }
+    }
+
+    function logout() {
+      // Clear session and reload page to show login screen
+      sessionStorage.removeItem('clinicAdminAuth');
+      location.reload();
+    }
+
+    // Run check immediately when page loads
+    checkLoginStatus();
+
+    // ============================================
+    // DASHBOARD LOGIC
+    // ============================================
+    window.addEventListener('load', () => document.getElementById('loader').classList.add('hidden'));
+
+    const STORAGE_KEY = 'clinicAppointments';
+
+    function getAppointments() {
+      return JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+    }
+
+    function saveAppointments(data) {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+    }
+
+    function getInitials(name) {
+      return name.split(' ').map(n => n[0]).join('').toUpperCase().slice(0, 2);
+    }
+
+    function formatDate(dateStr) {
+      if (!dateStr) return 'N/A';
+      return new Date(dateStr).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+    }
+
+    function updateStats() {
+      const appointments = getAppointments();
+      const today = new Date().toDateString();
+      
+      document.getElementById('statTotal').innerText = appointments.length;
+      document.getElementById('statPending').innerText = appointments.filter(a => a.status === 'Pending').length;
+      document.getElementById('statConfirmed').innerText = appointments.filter(a => a.status === 'Confirmed').length;
+      document.getElementById('statToday').innerText = appointments.filter(a => new Date(a.date).toDateString() === today).length;
+      document.getElementById('pendingBadge').innerText = appointments.filter(a => a.status === 'Pending').length;
+    }
+
+    function renderTable(filter = 'all') {
+      const appointments = getAppointments();
+      const tbody = document.getElementById('tableBody');
+      const emptyState = document.getElementById('emptyState');
+      
+      let filtered = filter === 'all' ? appointments : appointments.filter(a => a.status === filter);
+      filtered.sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt));
+
+      if (filtered.length === 0) {
+        tbody.innerHTML = '';
+        emptyState.style.display = 'block';
+        return;
+      }
+
+      emptyState.style.display = 'none';
+      
+      tbody.innerHTML = filtered.map(appt => `
+        <tr>
+          <td><strong style="color: var(--primary);">${appt.id}</strong></td>
+          <td>
+            <div class="patient-info">
+              <div class="patient-avatar">${getInitials(appt.name)}</div>
+              <div>
+                <div class="patient-name">${appt.name}</div>
+                <div class="patient-email">${appt.email}</div>
+              </div>
+            </div>
+          </td>
+          <td>${appt.department}</td>
+          <td>${appt.doctor}</td>
+          <td>
+            <div>${formatDate(appt.date)}</div>
+            <div style="font-size: 0.8rem; color: var(--text-muted);">${appt.time}</div>
+          </td>
+          <td>
+            <span class="status-badge ${appt.status.toLowerCase()}">${appt.status}</span>
+          </td>
+          <td>
+            <div class="action-btns">
+              <button class="action-btn" onclick="viewDetails('${appt.id}')" title="View">️</button>
+              ${appt.status === 'Pending' ? `<button class="action-btn success" onclick="changeStatus('${appt.id}', 'Confirmed')" title="Confirm">✓</button>` : ''}
+              ${appt.status === 'Confirmed' ? `<button class="action-btn success" onclick="changeStatus('${appt.id}', 'Completed')" title="Complete">✓✓</button>` : ''}
+              ${appt.status !== 'Cancelled' && appt.status !== 'Completed' ? `<button class="action-btn danger" onclick="changeStatus('${appt.id}', 'Cancelled')" title="Cancel">✕</button>` : ''}
+            </div>
+          </td>
+        </tr>
+      `).join('');
+    }
+
+    function filterTable(status, btn) {
+      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      renderTable(status);
+    }
+
+    function viewDetails(id) {
+      const appt = getAppointments().find(a => a.id === id);
+      if (!appt) return;
+
+      document.getElementById('modalBody').innerHTML = `
+        <div class="detail-grid">
+          <div class="detail-item"><span class="detail-label">Appointment ID</span><span class="detail-value" style="color: var(--primary);">${appt.id}</span></div>
+          <div class="detail-item"><span class="detail-label">Status</span><span class="detail-value"><span class="status-badge ${appt.status.toLowerCase()}">${appt.status}</span></span></div>
+          <div class="detail-item"><span class="detail-label">Full Name</span><span class="detail-value">${appt.name}</span></div>
+          <div class="detail-item"><span class="detail-label">Email</span><span class="detail-value">${appt.email}</span></div>
+          <div class="detail-item"><span class="detail-label">Phone</span><span class="detail-value">${appt.phone}</span></div>
+          <div class="detail-item"><span class="detail-label">Age / Gender</span><span class="detail-value">${appt.age} / ${appt.gender}</span></div>
+          <div class="detail-item"><span class="detail-label">Department</span><span class="detail-value">${appt.department}</span></div>
+          <div class="detail-item"><span class="detail-label">Doctor</span><span class="detail-value">${appt.doctor}</span></div>
+          <div class="detail-item"><span class="detail-label">Date</span><span class="detail-value">${formatDate(appt.date)}</span></div>
+          <div class="detail-item"><span class="detail-label">Time</span><span class="detail-value">${appt.time}</span></div>
+          <div class="detail-item"><span class="detail-label">Insurance</span><span class="detail-value">${appt.insurance}</span></div>
+          <div class="detail-item full"><span class="detail-label">Reason for Visit</span><span class="detail-value">${appt.reason}</span></div>
+        </div>
+      `;
+
+      document.getElementById('modalFooter').innerHTML = `
+        ${appt.status === 'Pending' ? `<button class="btn btn-primary" onclick="changeStatus('${appt.id}', 'Confirmed'); closeModal();">Confirm Appointment</button>` : ''}
+        ${appt.status === 'Confirmed' ? `<button class="btn btn-primary" onclick="changeStatus('${appt.id}', 'Completed'); closeModal();">Mark as Completed</button>` : ''}
+        ${appt.status !== 'Cancelled' && appt.status !== 'Completed' ? `<button class="btn btn-secondary" style="border-color: #ef4444; color: #ef4444;" onclick="changeStatus('${appt.id}', 'Cancelled'); closeModal();">Cancel Appointment</button>` : ''}
+        <button class="btn btn-secondary" onclick="closeModal()">Close</button>
+      `;
+
+      document.getElementById('detailModal').classList.add('active');
+    }
+
+    function changeStatus(id, newStatus) {
+      let appointments = getAppointments();
+      const index = appointments.findIndex(a => a.id === id);
+      if (index !== -1) {
+        appointments[index].status = newStatus;
+        saveAppointments(appointments);
+        updateStats();
+        renderTable();
+        alert(`Appointment ${id} marked as ${newStatus}!`);
+      }
+    }
+
+    function closeModal() {
+      document.getElementById('detailModal').classList.remove('active');
+    }
+
+    // Initialize Dashboard
+    updateStats();
+    renderTable();
+    setInterval(() => { updateStats(); renderTable(); }, 3000);
+  </script>
+</body>
+</html>

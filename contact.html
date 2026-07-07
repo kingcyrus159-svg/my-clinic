@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Contact Health Clinic. Get in touch with our team for appointments, inquiries, or emergencies.">
+  <title>Contact | Health Clinic</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="loader" id="loader"><div class="loader-spinner"></div></div>
+  <div class="scroll-progress" id="scrollProgress"></div>
+
+  <nav class="navbar" id="navbar">
+    <div class="nav-container">
+      <a href="index.html" class="nav-logo">
+        <div class="logo-icon">⚕</div>
+        <span>HealthClinic</span>
+      </a>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="services.html">Services</a></li>
+        <li><a href="doctors.html">Doctors</a></li>
+        <li><a href="appointments.html">Appointments</a></li>
+        <li><a href="contact.html" class="active">Contact</a></li>
+      </ul>
+      <div class="nav-cta">
+        <a href="appointments.html" class="btn btn-primary">Book Appointment</a>
+        <button class="nav-toggle" id="navToggle" aria-label="Menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <section class="page-hero">
+    <div class="container">
+      <h1>Contact <span class="highlight">Our Clinic</span></h1>
+      <p>We're here to help. Reach out to us through any of the channels below.</p>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top: 0;">
+    <div class="container">
+      <div class="contact-grid">
+        <div class="contact-card">
+          <div class="card-icon">📞</div>
+          <h4>Phone</h4>
+          <p>+1 (555) 123-4567<br>Mon-Fri 8AM-8PM</p>
+        </div>
+        <div class="contact-card">
+          <div class="card-icon">✉️</div>
+          <h4>Email</h4>
+          <p>info@healthclinic.com<br>support@healthclinic.com</p>
+        </div>
+        <div class="contact-card">
+          <div class="card-icon">📍</div>
+          <h4>Address</h4>
+          <p>123 Medical Center Drive<br>New York, NY 10001</p>
+        </div>
+        <div class="contact-card">
+          <div class="card-icon">🚨</div>
+          <h4>Emergency</h4>
+          <p>+1 (555) 911-0000<br>Available 24/7</p>
+        </div>
+      </div>
+
+      <div class="contact-content">
+        <div class="contact-form-wrapper">
+          <h2 style="margin-bottom: 8px;">Send Us a Message</h2>
+          <p style="color: var(--text-secondary); margin-bottom: 32px;">Have a question? We'd love to hear from you.</p>
+          <form onsubmit="handleContact(event)">
+            <div class="form-grid">
+              <div class="form-group">
+                <label>Your Name *</label>
+                <input type="text" required placeholder="John Doe">
+              </div>
+              <div class="form-group">
+                <label>Email *</label>
+                <input type="email" required placeholder="john@example.com">
+              </div>
+              <div class="form-group">
+                <label>Phone</label>
+                <input type="tel" placeholder="+1 (555) 000-0000">
+              </div>
+              <div class="form-group">
+                <label>Subject *</label>
+                <input type="text" required placeholder="How can we help?">
+              </div>
+              <div class="form-group full-width">
+                <label>Message *</label>
+                <textarea required placeholder="Tell us more..."></textarea>
+              </div>
+            </div>
+            <button type="submit" class="btn btn-primary btn-lg" style="width: 100%; margin-top: 20px;">Send Message →</button>
+          </form>
+        </div>
+
+        <div class="map-wrapper">
+          <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3022.215573291809!2d-73.98784368459418!3d40.75797797932681!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x89c25855c6480299%3A0x55194ec5a1ae072e!2sTimes%20Square!5e0!3m2!1sen!2sus!4v1620000000000!5m2!1sen!2sus" allowfullscreen="" loading="lazy"></iframe>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Social Media -->
+  <section class="section" style="background: var(--bg-card); border-top: 1px solid var(--border-color); border-bottom: 1px solid var(--border-color);">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-label">Follow Us</div>
+        <h2 class="section-title">Connect on <span class="highlight">Social Media</span></h2>
+        <p class="section-subtitle">Stay updated with health tips, news, and clinic updates.</p>
+      </div>
+      <div style="display: flex; justify-content: center; gap: 20px; flex-wrap: wrap;">
+        <a href="#" class="btn btn-secondary" style="padding: 16px 32px;">📘 Facebook</a>
+        <a href="#" class="btn btn-secondary" style="padding: 16px 32px;">📸 Instagram</a>
+        <a href="#" class="btn btn-secondary" style="padding: 16px 32px;">💼 LinkedIn</a>
+        <a href="#" class="btn btn-secondary" style="padding: 16px 32px;">🐦 Twitter/X</a>
+        <a href="#" class="btn btn-secondary" style="padding: 16px 32px;">💬 WhatsApp</a>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="index.html" class="nav-logo">
+            <div class="logo-icon"></div>
+            <span>HealthClinic</span>
+          </a>
+          <p>Providing world-class healthcare with compassion and cutting-edge technology since 2011.</p>
+          <div class="footer-social">
+            <a href="#">📘</a>
+            <a href="#"></a>
+            <a href="#"></a>
+            <a href="#"></a>
+          </div>
+        </div>
+        <div>
+          <h4>Useful Links</h4>
+          <ul class="footer-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="services.html">Services</a></li>
+            <li><a href="doctors.html">Doctors</a></li>
+            <li><a href="appointments.html">Appointments</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Departments</h4>
+          <ul class="footer-links">
+            <li><a href="services.html">Cardiology</a></li>
+            <li><a href="services.html">Pediatrics</a></li>
+            <li><a href="services.html">Neurology</a></li>
+            <li><a href="services.html">Dentistry</a></li>
+          </ul>
+        </div>
+        <div class="footer-newsletter">
+          <h4>Newsletter</h4>
+          <p>Subscribe for health tips and clinic updates.</p>
+          <form class="newsletter-form" onsubmit="event.preventDefault(); alert('Subscribed!');">
+            <input type="email" placeholder="Your email" required>
+            <button type="submit">→</button>
+          </form>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2026 HealthClinic. All rights reserved.</p>
+        <div class="footer-bottom-links">
+          <a href="#">Privacy Policy</a>
+          <a href="#">Terms of Service</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <a href="https://wa.me/15559110000" class="whatsapp-float">💬</a>
+  <button class="back-to-top" id="backToTop">↑</button>
+
+  <script>
+    window.addEventListener('load', () => document.getElementById('loader').classList.add('hidden'));
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+      navbar.classList.toggle('scrolled', window.scrollY > 50);
+      const sp = document.getElementById('scrollProgress');
+      sp.style.width = (window.scrollY / (document.documentElement.scrollHeight - window.innerHeight) * 100) + '%';
+      document.getElementById('backToTop').classList.toggle('visible', window.scrollY > 500);
+    });
+    document.getElementById('backToTop').addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+    document.getElementById('navToggle').addEventListener('click', () => document.getElementById('navLinks').classList.toggle('active'));
+
+    function handleContact(e) {
+      e.preventDefault();
+      alert('✅ Message sent successfully! We will respond within 24 hours.');
+      e.target.reset();
+    }
+  </script>
+</body>
+</html>
